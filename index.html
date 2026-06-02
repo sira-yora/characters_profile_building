@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>أطروحة — ملفات الشخصيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0c15;--s1:#11111e;--s2:#16162a;--s3:#1c1c32;--s4:#222240;
+  --br:rgba(255,255,255,0.06);--br2:rgba(255,255,255,0.11);--br3:rgba(255,255,255,0.18);
+  --tx:#e4e1f0;--mu:#7a7896;--hi:#3d3b58;
+  --p:#b08ef0;--b:#7ab4f5;--pk:#f08fbd;--t:#6fdec8;--a:#f0c87a;--c:#f0907a;--g:#7fd4a0;
+}
+html,body{height:100%;background:var(--bg);font-family:'Tajawal',sans-serif;direction:rtl;color:var(--tx)}
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topbar{background:var(--s1);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);flex-shrink:0}
+.logo{font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--p),var(--b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px}
+.tbns{display:flex;gap:8px;align-items:center}
+.btn{padding:7px 18px;border-radius:50px;border:none;font-family:'Tajawal',sans-serif;font-size:12px;cursor:pointer;font-weight:500;transition:all .2s}
+.btn-g{background:transparent;border:1px solid var(--br2);color:var(--mu)}
+.btn-g:hover{border-color:var(--p);color:var(--p)}
+.btn-p{background:linear-gradient(135deg,#5c35a8,#3a5aa8);color:#fff;border:none;box-shadow:0 0 16px rgba(92,53,168,.3)}
+.btn-p:hover{box-shadow:0 0 24px rgba(92,53,168,.5);transform:translateY(-1px)}
+.btn-d{background:transparent;border:1px solid rgba(240,100,100,.3);color:#f06464;font-size:11px;padding:5px 12px}
+.btn-d:hover{background:rgba(240,100,100,.1)}
+.charbar{background:var(--s1);padding:8px 24px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--br);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.charbar::-webkit-scrollbar{display:none}
+.ctab{padding:5px 16px;border-radius:50px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .2s;border:1px solid transparent;color:var(--mu);background:transparent;font-family:'Tajawal',sans-serif}
+.ctab.active{background:var(--s3);border-color:var(--p);color:var(--p)}
+.ctab:not(.active):hover{border-color:var(--br2);color:var(--tx)}
+.addtab{width:26px;height:26px;border-radius:50%;background:transparent;border:1px dashed var(--br2);color:var(--mu);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;transition:all .2s;line-height:1;user-select:none}
+.addtab:hover{border-color:var(--t);color:var(--t)}
+.layout{display:grid;grid-template-columns:230px 1fr;flex:1;overflow:hidden}
+.side{background:var(--s1);padding:18px 14px;border-left:1px solid var(--br);display:flex;flex-direction:column;gap:12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--hi) transparent}
+.side::-webkit-scrollbar{width:4px}
+.side::-webkit-scrollbar-thumb{background:var(--hi);border-radius:4px}
+.av-zone{display:flex;flex-direction:column;align-items:center;gap:8px}
+.av-ring{width:100px;height:100px;border-radius:50%;background:var(--s2);border:2px dashed var(--br2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;overflow:hidden;position:relative;flex-shrink:0}
+.av-ring:hover{border-color:var(--p);box-shadow:0 0 20px rgba(176,142,240,.15)}
+.av-ico{color:var(--hi)}
+.av-txt{font-size:9px;color:var(--hi);margin-top:3px}
+.av-ring img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;border-radius:50%;display:none}
+.upbtn{font-size:11px;color:var(--b);cursor:pointer;background:none;border:none;font-family:'Tajawal',sans-serif}
+.slabel{font-size:9px;color:var(--hi);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;font-family:'Space Grotesk',sans-serif}
+.sf{display:flex;flex-direction:column;gap:3px}
+.sf label{font-size:11px;color:var(--mu)}
+.sf input,.sf select{background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:6px 10px;color:var(--tx);font-family:'Tajawal',sans-serif;font-size:12px;outline:none;transition:border-color .2s;direction:rtl;width:100%}
+.sf input:focus,.sf select:focus{border-color:var(--p)}
+.sf input::placeholder{color:var(--hi)}
+.sf select option{background:var(--s3);color:var(--tx)}
+.dob-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.dob-row input,.dob-row select{background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:6px 8px;color:var(--tx);font-family:'Tajawal',sans-serif;font-size:11px;outline:none;direction:rtl;width:100%;transition:border-color .2s}
+.dob-row input:focus,.dob-row select:focus{border-color:var(--p)}
+.dob-row select option{background:var(--s3);color:var(--tx)}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}
+.gchip{padding:5px 6px;border-radius:8px;font-size:11px;cursor:pointer;border:1px solid var(--br2);color:var(--mu);background:transparent;font-family:'Tajawal',sans-serif;transition:all .2s;text-align:center;user-select:none}
+.gchip.on{background:rgba(240,143,189,.12);border-color:var(--pk);color:var(--pk)}
+.gotherbtn{padding:5px 8px;border-radius:8px;font-size:11px;cursor:pointer;border:1px solid var(--br2);color:var(--mu);background:transparent;font-family:'Tajawal',sans-serif;transition:all .2s;text-align:center;width:100%;margin-bottom:4px;user-select:none}
+.gotherbtn.on{background:rgba(240,143,189,.12);border-color:var(--pk);color:var(--pk)}
+.ginput{width:100%;background:var(--s2);border:1px solid var(--br);border-radius:8px;padding:5px 10px;color:var(--tx);font-family:'Tajawal',sans-serif;font-size:11px;outline:none;direction:rtl;transition:border-color .2s;display:none}
+.ginput:focus{border-color:var(--pk)}
+.ginput::placeholder{color:var(--hi)}
+.main{padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--hi) transparent}
+.main::-webkit-scrollbar{width:4px}
+.main::-webkit-scrollbar-thumb{background:var(--hi);border-radius:4px}
+.sec{background:var(--s2);border-radius:18px;padding:18px;border:1px solid var(--br)}
+.sec-hd{font-size:13px;font-weight:500;color:var(--tx);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:11px;color:var(--mu)}
+.fg input,.fg textarea,.fg select{background:var(--s3);border:1px solid var(--br);border-radius:12px;padding:8px 12px;color:var(--tx);font-family:'Tajawal',sans-serif;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s;direction:rtl;width:100%;resize:none}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(122,180,245,.07)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--hi)}
+.fg select option{background:var(--s3);color:var(--tx)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:4px 11px;border-radius:50px;font-size:11px;cursor:pointer;border:1px solid var(--br2);color:var(--mu);background:transparent;font-family:'Tajawal',sans-serif;transition:all .2s;white-space:nowrap;user-select:none}
+.chip.on{background:rgba(176,142,240,.15);border-color:var(--p);color:var(--p)}
+.chip:hover:not(.on){border-color:var(--br3);color:var(--tx)}
+.trow{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.tlab{display:flex;justify-content:space-between;align-items:center}
+.tname{font-size:12px;color:var(--tx)}
+.tval{font-size:11px;color:var(--mu);font-family:'Space Grotesk',sans-serif}
+.ttrack{height:7px;background:var(--s4);border-radius:50px;position:relative;overflow:visible}
+.tfill{height:100%;border-radius:50px;position:absolute;right:0;transition:width .15s}
+.tinput{position:absolute;top:-7px;right:0;width:100%;height:21px;opacity:0;cursor:pointer;direction:ltr;margin:0;padding:0;border:none;background:none;border-radius:0}
+.tends{display:flex;justify-content:space-between;font-size:10px;color:var(--hi)}
+.tags-box{display:flex;flex-wrap:wrap;gap:5px;background:var(--s3);border:1px solid var(--br);border-radius:12px;padding:6px 10px;min-height:36px;cursor:text;transition:border-color .2s}
+.tags-box:focus-within{border-color:var(--pk)}
+.tag{padding:2px 9px;border-radius:50px;font-size:11px;background:rgba(176,142,240,.12);color:var(--p);border:1px solid rgba(176,142,240,.22);display:flex;align-items:center;gap:3px}
+.tag .rm{opacity:.5;font-size:13px;cursor:pointer;line-height:1}
+.tag .rm:hover{opacity:1}
+.ghost{border:none!important;background:transparent!important;padding:2px 4px!important;min-width:60px;font-size:12px;flex:1;border-radius:0!important;box-shadow:none!important;outline:none!important}
+.skin-wrap{display:flex;flex-direction:column;gap:4px}
+.skin-track{position:relative;height:22px}
+.skin-gradient{height:12px;border-radius:50px;background:linear-gradient(to left,#1a0a00,#5c3317,#8b5e3c,#c8956c,#deb894,#f5d5b8,#fff6f0);margin-top:5px}
+.skin-input{position:absolute;top:0;left:0;width:100%;height:22px;opacity:0;cursor:pointer;direction:ltr;margin:0;padding:0;border:none;background:none}
+.skin-thumb{position:absolute;top:1px;width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none;transform:translateX(9px)}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.goal-card{background:var(--s4);border-radius:12px;padding:12px;border:1px solid var(--br)}
+.goal-card-lbl{font-size:11px;color:var(--mu);margin-bottom:6px}
+.goal-card textarea{background:transparent;border:none;color:var(--tx);font-family:'Tajawal',sans-serif;font-size:12px;resize:none;outline:none;width:100%;direction:rtl}
+.goal-card textarea::placeholder{color:var(--hi)}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--s3);border:1px solid var(--br2);color:var(--tx);padding:10px 24px;border-radius:50px;font-size:13px;transition:transform .3s;z-index:9999;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.color-bar{height:2px;background:linear-gradient(90deg,var(--p),var(--b),var(--t),var(--a),var(--c),var(--pk));opacity:.5;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="color-bar"></div>
+<div class="topbar">
+  <span class="logo">أطروحة</span>
+  <div class="tbns">
+    <button class="btn btn-d" onclick="deleteChar()">حذف</button>
+    <button class="btn btn-g" onclick="exportChar()">تصدير JSON</button>
+    <button class="btn btn-p" onclick="saveChar()">💾 حفظ</button>
+  </div>
+</div>
+<div class="charbar" id="charbar">
+  <div class="addtab" onclick="addChar()">+</div>
+</div>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="side">
+  <div class="av-zone">
+    <div class="av-ring" onclick="document.getElementById('fu').click()">
+      <svg class="av-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span class="av-txt">صورة الشخصية</span>
+      <img id="av-img" alt=""/>
+    </div>
+    <input type="file" id="fu" style="display:none" accept="image/*" onchange="loadImg(event)"/>
+    <button class="upbtn" onclick="document.getElementById('fu').click()">تحميل صورة</button>
+  </div>
+  <div>
+    <div class="slabel">الهوية</div>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      <div class="sf"><label>الاسم الكامل</label><input id="f-name" type="text" placeholder="اسم الشخصية"/></div>
+      <div class="sf"><label>العمر</label><input id="f-age" type="number" placeholder="٢٣"/></div>
+      <div class="sf">
+        <label>تاريخ الميلاد</label>
+        <div class="dob-row">
+          <input id="f-dob_day" type="number" min="1" max="31" placeholder="اليوم"/>
+          <select id="f-dob_month">
+            <option value="">الشهر</option>
+            <option>يناير</option><option>فبراير</option><option>مارس</option><option>أبريل</option>
+            <option>مايو</option><option>يونيو</option><option>يوليو</option><option>أغسطس</option>
+            <option>سبتمبر</option><option>أكتوبر</option><option>نوفمبر</option><option>ديسمبر</option>
+          </select>
+        </div>
+      </div>
+      <div class="sf"><label>مكان الميلاد</label><input id="f-birthplace" type="text" placeholder="مثال: الرياض"/></div>
+      <div class="sf">
+        <label>الجنس</label>
+        <div class="gg">
+          <div class="gchip" data-val="أنثى" onclick="pickGender(this)">أنثى</div>
+          <div class="gchip" data-val="ذكر" onclick="pickGender(this)">ذكر</div>
+          <div class="gchip" data-val="آلة" onclick="pickGender(this)">آلة</div>
+          <div class="gchip" data-val="حيوان" onclick="pickGender(this)">حيوان</div>
+        </div>
+        <div class="gotherbtn" id="other-btn" onclick="toggleOther()">غير ذلك</div>
+        <input class="ginput" id="f-gender_other" placeholder="اكتب هنا..."/>
+      </div>
+      <div class="sf"><label>المهنة / الدور</label><input id="f-role" type="text" placeholder="مثال: ساحرة، محارب..."/></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--b);box-shadow:0 0 6px var(--b)"></span>المعلومات الأساسية</div>
+  <div style="display:flex;flex-direction:column;gap:11px">
+    <div class="fg">
+      <label>الألقاب <span style="color:var(--hi);font-size:10px">(مسافة للإضافة)</span></label>
+      <div class="tags-box" id="tags-nicknames" onclick="this.querySelector('.ghost').focus()">
+        <input class="ghost" placeholder="لقب..." onkeydown="addTag(event,this,'nicknames')"/>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label>المستوى التعليمي</label>
+        <select id="f-education">
+          <option value="">اختر...</option>
+          <option>مستجد</option><option>متوسط</option><option>مثقف</option><option>عالٍ</option>
+        </select>
+      </div>
+      <div class="fg"><label>القوة الخاصة</label><input id="f-power" type="text" placeholder="مثال: التحكم بالنار..."/></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--pk);box-shadow:0 0 6px var(--pk)"></span>المظهر الخارجي</div>
+  <div style="display:flex;flex-direction:column;gap:13px">
+    <div class="fg"><label>الانطباع الأول</label><textarea id="f-first_impression" rows="3" placeholder="أول ما يلاحظه الآخرون..."></textarea></div>
+    <div>
+      <div class="slabel" style="margin-bottom:8px">السمات الجسدية</div>
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <div class="fg"><label>البنية الجسدية</label>
+          <div class="chips" id="chips-body">
+            <div class="chip" data-val="قوي" onclick="pickOne(this,'body')">قوي</div>
+            <div class="chip" data-val="ضعيف" onclick="pickOne(this,'body')">ضعيف</div>
+            <div class="chip" data-val="رشيق" onclick="pickOne(this,'body')">رشيق</div>
+            <div class="chip" data-val="سريع" onclick="pickOne(this,'body')">سريع</div>
+            <div class="chip" data-val="ضخم" onclick="pickOne(this,'body')">ضخم</div>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--mu);display:block;margin-bottom:5px">الشعر</label>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div class="chips" id="chips-hair_tex">
+              <div class="chip" data-val="ناعم" onclick="pickOne(this,'hair_tex')">ناعم</div>
+              <div class="chip" data-val="مموج" onclick="pickOne(this,'hair_tex')">مموج</div>
+              <div class="chip" data-val="كيرلي" onclick="pickOne(this,'hair_tex')">كيرلي</div>
+              <div class="chip" data-val="مجعد" onclick="pickOne(this,'hair_tex')">مجعد</div>
+              <div class="chip" data-val="مبعثر" onclick="pickOne(this,'hair_tex')">مبعثر</div>
+            </div>
+            <div class="chips" id="chips-hair_len">
+              <div class="chip" data-val="طويل" onclick="pickOne(this,'hair_len')">طويل</div>
+              <div class="chip" data-val="متوسط" onclick="pickOne(this,'hair_len')">متوسط</div>
+              <div class="chip" data-val="للرقبة" onclick="pickOne(this,'hair_len')">للرقبة</div>
+              <div class="chip" data-val="بوي" onclick="pickOne(this,'hair_len')">بوي</div>
+            </div>
+            <div class="chips" id="chips-hair_col">
+              <div class="chip" data-val="أسود" onclick="pickOne(this,'hair_col')">أسود</div>
+              <div class="chip" data-val="أبيض" onclick="pickOne(this,'hair_col')">أبيض</div>
+              <div class="chip" data-val="أحمر" onclick="pickOne(this,'hair_col')">أحمر</div>
+              <div class="chip" data-val="بنفسجي" onclick="pickOne(this,'hair_col')">بنفسجي</div>
+              <div class="chip" data-val="أزرق" onclick="pickOne(this,'hair_col')">أزرق</div>
+              <div class="chip" data-val="بني" onclick="pickOne(this,'hair_col')">بني</div>
+              <div class="chip" data-val="أشقر" onclick="pickOne(this,'hair_col')">أشقر</div>
+              <div class="chip" data-val="فضي" onclick="pickOne(this,'hair_col')">فضي</div>
+              <div class="chip" data-val="برتقالي" onclick="pickOne(this,'hair_col')">برتقالي</div>
+              <div class="chip" data-val="أخضر" onclick="pickOne(this,'hair_col')">أخضر</div>
+            </div>
+            <div class="chips" id="chips-hair_style">
+              <div class="chip" data-val="لون موحد" onclick="pickOne(this,'hair_style')">لون موحد</div>
+              <div class="chip" data-val="متدرج" onclick="pickOne(this,'hair_style')">متدرج</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label style="font-size:11px;color:var(--mu);display:block;margin-bottom:5px">حجم العيون</label>
+            <div class="chips" id="chips-eye_size">
+              <div class="chip" data-val="واسعة" onclick="pickOne(this,'eye_size')">واسعة</div>
+              <div class="chip" data-val="ضيقة" onclick="pickOne(this,'eye_size')">ضيقة</div>
+              <div class="chip" data-val="متوسطة" onclick="pickOne(this,'eye_size')">متوسطة</div>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--mu);display:block;margin-bottom:5px">لون العيون</label>
+            <div class="chips" id="chips-eye_col">
+              <div class="chip" data-val="بني" onclick="pickOne(this,'eye_col')">بني</div>
+              <div class="chip" data-val="عسلي" onclick="pickOne(this,'eye_col')">عسلي</div>
+              <div class="chip" data-val="أزرق" onclick="pickOne(this,'eye_col')">أزرق</div>
+              <div class="chip" data-val="أخضر" onclick="pickOne(this,'eye_col')">أخضر</div>
+              <div class="chip" data-val="أحمر" onclick="pickOne(this,'eye_col')">أحمر</div>
+              <div class="chip" data-val="أسود" onclick="pickOne(this,'eye_col')">أسود</div>
+            </div>
+          </div>
+        </div>
+        <div class="skin-wrap">
+          <label style="font-size:11px;color:var(--mu)">لون البشرة</label>
+          <div class="skin-track">
+            <div class="skin-gradient"></div>
+            <input type="range" min="0" max="100" value="40" class="skin-input" id="skin-range" oninput="moveSkin(this.value)"/>
+            <div class="skin-thumb" id="skin-thumb"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fg"><label>العلامة المميزة</label><textarea id="f-mark" rows="2" placeholder="ندبة، وشم، ميزة جسدية خاصة..."></textarea></div>
+    <div class="fg"><label>أسلوب اللباس</label><input id="f-clothing" type="text" placeholder="مثال: أسود دائماً، فوضوي، أنيق..."/></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--a);box-shadow:0 0 6px var(--a)"></span>الخلفية</div>
+  <div style="display:flex;flex-direction:column;gap:11px">
+    <div class="fg"><label>الماضي</label><textarea id="f-past" rows="5" placeholder="تاريخ الشخصية، طفولتها، ما الذي شكّلها..."></textarea></div>
+    <div class="fg"><label>العلاقات</label><textarea id="f-relations_bg" rows="4" placeholder="علاقاتها بالشخصيات الأخرى في قصتها..."></textarea></div>
+    <div class="fg"><label>الأحداث المحورية</label><textarea id="f-pivotal" rows="4" placeholder="اللحظات التي غيّرت مسار حياتها..."></textarea></div>
+    <div class="fg"><label>المعتقدات</label><textarea id="f-beliefs" rows="2" placeholder="ما الذي تؤمن به؟ قيمها الأساسية..."></textarea></div>
+    <div class="fg"><label>أسرار الماضي</label><textarea id="f-secrets" rows="2" placeholder="ما الذي تخفيه عن الجميع..."></textarea></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--p);box-shadow:0 0 6px var(--p)"></span>العالم الداخلي</div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div>
+      <div class="slabel" style="margin-bottom:10px">مكونات الشخصية</div>
+      <div class="trow"><div class="tlab"><span class="tname">الانبساطية</span><span class="tval" id="tv0">50%</span></div><div class="ttrack"><div class="tfill" id="tf0" style="width:50%;background:linear-gradient(90deg,var(--p),var(--b))"></div><input type="range" class="tinput" min="0" max="100" value="50" data-ti="0" oninput="updT(this)"/></div><div class="tends"><span>انطوائي</span><span>اجتماعي</span></div></div>
+      <div class="trow"><div class="tlab"><span class="tname">التخطيط</span><span class="tval" id="tv1">50%</span></div><div class="ttrack"><div class="tfill" id="tf1" style="width:50%;background:linear-gradient(90deg,var(--t),var(--b))"></div><input type="range" class="tinput" min="0" max="100" value="50" data-ti="1" oninput="updT(this)"/></div><div class="tends"><span>مستكشف</span><span>مخطط</span></div></div>
+      <div class="trow"><div class="tlab"><span class="tname">الثقة بالنفس</span><span class="tval" id="tv2">50%</span></div><div class="ttrack"><div class="tfill" id="tf2" style="width:50%;background:linear-gradient(90deg,var(--pk),var(--p))"></div><input type="range" class="tinput" min="0" max="100" value="50" data-ti="2" oninput="updT(this)"/></div><div class="tends"><span>مضطرب</span><span>واثق</span></div></div>
+      <div class="trow"><div class="tlab"><span class="tname">الضمير</span><span class="tval" id="tv3">50%</span></div><div class="ttrack"><div class="tfill" id="tf3" style="width:50%;background:linear-gradient(90deg,var(--c),var(--t))"></div><input type="range" class="tinput" min="0" max="100" value="50" data-ti="3" oninput="updT(this)"/></div><div class="tends"><span>بارد</span><span>ضمير حي</span></div></div>
+      <div class="trow"><div class="tlab"><span class="tname">التفكير</span><span class="tval" id="tv4">50%</span></div><div class="ttrack"><div class="tfill" id="tf4" style="width:50%;background:linear-gradient(90deg,var(--pk),var(--a))"></div><input type="range" class="tinput" min="0" max="100" value="50" data-ti="4" oninput="updT(this)"/></div><div class="tends"><span>عاطفي</span><span>مفكر</span></div></div>
+      <div class="trow"><div class="tlab"><span class="tname">النظرة للحياة</span><span class="tval" id="tv5">50%</span></div><div class="ttrack"><div class="tfill" id="tf5" style="width:50%;background:linear-gradient(90deg,var(--c),var(--g))"></div><input type="range" class="tinput" min="0" max="100" value="50" data-ti="5" oninput="updT(this)"/></div><div class="tends"><span>سلبي</span><span>إيجابي</span></div></div>
+    </div>
+    <div class="fg"><label>نقاط القوة والمواهب</label><textarea id="f-strengths" rows="3" placeholder="ما الذي تُجيده وتتميز به..."></textarea></div>
+    <div class="fg"><label>نقاط الضعف والفشل</label><textarea id="f-weaknesses" rows="3" placeholder="ما الذي يعرقلها ويُسقطها..."></textarea></div>
+    <div class="fg">
+      <label>السمات الأساسية <span style="color:var(--hi);font-size:10px">(مسافة للإضافة)</span></label>
+      <div class="tags-box" id="tags-traits" onclick="this.querySelector('.ghost').focus()">
+        <input class="ghost" placeholder="سمة..." onkeydown="addTag(event,this,'traits')"/>
+      </div>
+    </div>
+    <div>
+      <div class="slabel" style="margin-bottom:8px">الدافع والهدف</div>
+      <div class="goal-grid">
+        <div class="goal-card">
+          <div class="goal-card-lbl" style="color:var(--p)">الرغبة <span style="color:var(--hi);font-size:10px">(ما تريده)</span></div>
+          <textarea id="f-desire" rows="3" placeholder="ما الذي تريده بوضوح..."></textarea>
+        </div>
+        <div class="goal-card">
+          <div class="goal-card-lbl" style="color:var(--t)">الحاجة <span style="color:var(--hi);font-size:10px">(ما تحتاجه فعلاً)</span></div>
+          <textarea id="f-need" rows="3" placeholder="ما الذي تحتاجه دون أن تعلم..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="fg"><label>الصراع الداخلي</label><textarea id="f-conflict_inner" rows="2" placeholder="الحرب التي تدور في داخلها..."></textarea></div>
+    <div class="fg"><label>الصراع الخارجي</label><textarea id="f-conflict_outer" rows="2" placeholder="العوائق في العالم الخارجي..."></textarea></div>
+    <div class="fg"><label>المخاوف والعيوب</label><textarea id="f-fears" rows="2" placeholder="ما تخشاه وما يعيبها..."></textarea></div>
+    <div class="fg"><label>تطور الشخصية</label><textarea id="f-arc" rows="2" placeholder="كيف ستتغير خلال القصة..."></textarea></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--t);box-shadow:0 0 6px var(--t)"></span>الصوت وأسلوب الحوار</div>
+  <div style="display:flex;flex-direction:column;gap:11px">
+    <div class="fg"><label>اللكنة واللهجة</label><input id="f-dialect" type="text" placeholder="مثال: خليجية، فصحى، مزيج..."/></div>
+    <div class="fg"><label>الكلمات والعبارات الدالة</label><textarea id="f-phrases" rows="2" placeholder="العبارات التي تميزها في الحوار..."></textarea></div>
+    <div>
+      <label style="font-size:11px;color:var(--mu);display:block;margin-bottom:5px">طول الجملة</label>
+      <div class="chips" id="chips-sent_len">
+        <div class="chip" data-val="طويلة" onclick="pickOne(this,'sent_len')">طويلة</div>
+        <div class="chip" data-val="متوسطة" onclick="pickOne(this,'sent_len')">متوسطة</div>
+        <div class="chip" data-val="قصيرة" onclick="pickOne(this,'sent_len')">قصيرة</div>
+      </div>
+    </div>
+    <div class="fg"><label>طريقة التركيبة</label><input id="f-structure" type="text" placeholder="كلمة مفتاحية تصف أسلوب بناء جملها..."/></div>
+    <div>
+      <label style="font-size:11px;color:var(--mu);display:block;margin-bottom:5px">النبرة والأسلوب <span style="color:var(--hi);font-size:10px">(أكثر من اختيار)</span></label>
+      <div class="chips" id="chips-tone">
+        <div class="chip" data-val="رسمي" onclick="toggleChip(this,'tone')">رسمي</div>
+        <div class="chip" data-val="غير رسمي" onclick="toggleChip(this,'tone')">غير رسمي</div>
+        <div class="chip" data-val="ساخر" onclick="toggleChip(this,'tone')">ساخر</div>
+        <div class="chip" data-val="مباشر" onclick="toggleChip(this,'tone')">مباشر</div>
+        <div class="chip" data-val="غير مباشر" onclick="toggleChip(this,'tone')">غير مباشر</div>
+        <div class="chip" data-val="يعبر عن مشاعره" onclick="toggleChip(this,'tone')">يعبر عن مشاعره</div>
+        <div class="chip" data-val="يكبتها" onclick="toggleChip(this,'tone')">يكبتها</div>
+        <div class="chip" data-val="يعبر بالأفعال" onclick="toggleChip(this,'tone')">يعبر بالأفعال</div>
+        <div class="chip" data-val="يعبر بالأوصاف" onclick="toggleChip(this,'tone')">يعبر بالأوصاف</div>
+      </div>
+    </div>
+    <div class="fg"><label>استعارات من مجال الشخصية</label><textarea id="f-metaphors" rows="2" placeholder="مثال: لو كانت طبيبة، تستخدم مصطلحات طبية..."></textarea></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--c);box-shadow:0 0 6px var(--c)"></span>العلاقات</div>
+  <div class="fg"><textarea id="f-relationships" rows="5" placeholder="علاقاتها بالشخصيات المحيطة بها، ديناميكيات التفاعل..."></textarea></div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--g);box-shadow:0 0 6px var(--g)"></span>دور الشخصية في القصة</div>
+  <div class="fg"><textarea id="f-story_role" rows="5" placeholder="دورها الرئيسي في السرد، أثرها على الأحداث..."></textarea></div>
+</div>
+
+<div class="sec">
+  <div class="sec-hd"><span class="dot" style="background:var(--mu)"></span>التفاصيل الدقيقة الأخرى</div>
+  <div style="display:flex;flex-direction:column;gap:11px">
+    <div class="fg"><label>العادات والسلوكيات المميزة</label><textarea id="f-habits" rows="3" placeholder="أشياء تفعلها دائماً، عادات لا شعورية..."></textarea></div>
+    <div class="fg"><label>تفضيلات شخصية</label><textarea id="f-preferences" rows="2" placeholder="ما تحبه وما تكرهه..."></textarea></div>
+    <div class="fg"><label>أشياء ثمينة</label><textarea id="f-valuables" rows="2" placeholder="ما تحمله معها، ذكرى أو شيء لا تتركه..."></textarea></div>
+    <div class="fg"><label>التفاعل تحت الضغط</label><input id="f-under_pressure" type="text" placeholder="كيف تتصرف في اللحظات الحرجة..."/></div>
+    <div class="fg"><label>نظرة الآخرين إليها</label><textarea id="f-others_view" rows="3" placeholder="كيف يراها من حولها... هل تتطابق مع الواقع؟"></textarea></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+</div><!-- /app -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══ FIELD KEYS ══════════════════════════════════════════
+const TEXT_FIELDS = ['name','age','dob_day','dob_month','birthplace','gender_other','role','education','power',
+  'first_impression','mark','clothing','past','relations_bg','pivotal','beliefs','secrets',
+  'strengths','weaknesses','desire','need','conflict_inner','conflict_outer','fears','arc',
+  'dialect','phrases','structure','metaphors','relationships','story_role',
+  'habits','preferences','valuables','under_pressure','others_view'];
+
+const ONE_CHIPS = ['body','hair_tex','hair_len','hair_col','hair_style','eye_size','eye_col','sent_len'];
+const MULTI_CHIPS = ['tone'];
+const TAG_FIELDS = ['nicknames','traits'];
+const TRAIT_COUNT = 6;
+
+// ══ STATE ═══════════════════════════════════════════════
+const SK = 'atroha_v2';
+let ST = {chars:[], activeId:null};
+
+function loadST() {
+  try { const r=localStorage.getItem(SK); if(r) ST=JSON.parse(r); } catch(e){}
+  if (!ST.chars||ST.chars.length===0) { const c=blankChar(); ST.chars=[c]; ST.activeId=c.id; }
+  if (!ST.activeId) ST.activeId=ST.chars[0].id;
+}
+function saveST() { localStorage.setItem(SK, JSON.stringify(ST)); }
+function blankChar() {
+  const c={id:Date.now()+Math.random(), fields:{}, chips:{}, tags:{nicknames:[],traits:[]}, traits:[50,50,50,50,50,50], skin:40, avatar:null, gender:null};
+  ONE_CHIPS.forEach(k=>c.chips[k]=null);
+  MULTI_CHIPS.forEach(k=>c.chips[k]=[]);
+  return c;
+}
+function active() { return ST.chars.find(c=>c.id===ST.activeId); }
+
+// ══ TABS ════════════════════════════════════════════════
+function renderTabs() {
+  const bar=document.getElementById('charbar');
+  bar.querySelectorAll('.ctab').forEach(e=>e.remove());
+  const add=bar.querySelector('.addtab');
+  ST.chars.forEach(ch=>{
+    const t=document.createElement('button');
+    t.className='ctab'+(ch.id===ST.activeId?' active':'');
+    t.textContent=ch.fields.name||'شخصية جديدة';
+    t.onclick=()=>{collectForm();ST.activeId=ch.id;saveST();renderTabs();loadForm();};
+    bar.insertBefore(t,add);
+  });
+}
+function addChar() {
+  collectForm();
+  const c=blankChar(); ST.chars.push(c); ST.activeId=c.id;
+  saveST(); renderTabs(); loadForm();
+  toast('تمت إضافة شخصية جديدة ✨');
+}
+function deleteChar() {
+  if(ST.chars.length===1){toast('لا يمكن حذف الشخصية الأخيرة');return;}
+  if(!confirm('هل تريدين حذف هذه الشخصية نهائياً؟'))return;
+  ST.chars=ST.chars.filter(c=>c.id!==ST.activeId);
+  ST.activeId=ST.chars[0].id;
+  saveST(); renderTabs(); loadForm();
+  toast('تم الحذف');
+}
+
+// ══ FORM LOAD ═══════════════════════════════════════════
+function loadForm() {
+  const ch=active(); if(!ch) return;
+
+  // text fields
+  TEXT_FIELDS.forEach(k=>{
+    const el=document.getElementById('f-'+k);
+    if(el) el.value=ch.fields[k]||'';
+  });
+
+  // avatar
+  const img=document.getElementById('av-img');
+  if(ch.avatar){img.src=ch.avatar;img.style.display='block';}
+  else{img.src='';img.style.display='none';}
+
+  // gender chips
+  document.querySelectorAll('.gchip').forEach(g=>g.classList.remove('on'));
+  document.getElementById('other-btn').classList.remove('on');
+  document.getElementById('f-gender_other').style.display='none';
+  if(ch.gender&&ch.gender!=='other'){
+    const g=document.querySelector('.gchip[data-val="'+ch.gender+'"]');
+    if(g)g.classList.add('on');
+  } else if(ch.gender==='other'){
+    document.getElementById('other-btn').classList.add('on');
+    document.getElementById('f-gender_other').style.display='block';
+  }
+
+  // tag fields
+  TAG_FIELDS.forEach(k=>{
+    const box=document.getElementById('tags-'+k);
+    const ghost=box.querySelector('.ghost');
+    box.querySelectorAll('.tag').forEach(t=>t.remove());
+    (ch.tags[k]||[]).forEach(v=>injectTag(box,ghost,v,k));
+  });
+
+  // one-select chips
+  ONE_CHIPS.forEach(k=>{
+    const con=document.getElementById('chips-'+k); if(!con)return;
+    con.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    if(ch.chips[k]){
+      const f=con.querySelector('.chip[data-val="'+ch.chips[k]+'"]');
+      if(f)f.classList.add('on');
+    }
+  });
+
+  // multi chips
+  MULTI_CHIPS.forEach(k=>{
+    const con=document.getElementById('chips-'+k); if(!con)return;
+    con.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    (ch.chips[k]||[]).forEach(v=>{
+      const f=con.querySelector('.chip[data-val="'+v+'"]');
+      if(f)f.classList.add('on');
+    });
+  });
+
+  // traits
+  (ch.traits||[]).forEach((v,i)=>{
+    document.getElementById('tv'+i).textContent=Math.round(v)+'%';
+    document.getElementById('tf'+i).style.width=v+'%';
+    const inp=document.querySelector('.tinput[data-ti="'+i+'"]');
+    if(inp)inp.value=v;
+  });
+
+  // skin
+  const sv=ch.skin!==undefined?ch.skin:40;
+  document.getElementById('skin-range').value=sv;
+  moveSkin(sv);
+}
+
+// ══ FORM COLLECT ════════════════════════════════════════
+function collectForm() {
+  const ch=active(); if(!ch)return;
+  TEXT_FIELDS.forEach(k=>{
+    const el=document.getElementById('f-'+k);
+    if(el) ch.fields[k]=el.value;
+  });
+  ch.gender=getGender();
+}
+function getGender(){
+  const on=document.querySelector('.gchip.on');
+  if(on)return on.dataset.val;
+  if(document.getElementById('other-btn').classList.contains('on'))return 'other';
+  return null;
+}
+
+// ══ SAVE ════════════════════════════════════════════════
+function saveChar(){
+  collectForm();
+  saveST();
+  renderTabs();
+  toast('تم الحفظ بنجاح 💾');
+}
+
+// ══ TRAITS ══════════════════════════════════════════════
+function updT(el){
+  const i=el.dataset.ti, v=el.value;
+  document.getElementById('tv'+i).textContent=Math.round(v)+'%';
+  document.getElementById('tf'+i).style.width=v+'%';
+  const ch=active(); if(ch)ch.traits[i]=parseFloat(v);
+}
+
+// ══ ONE-SELECT CHIPS ════════════════════════════════════
+function pickOne(el,key){
+  const con=document.getElementById('chips-'+key);
+  con.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  const ch=active(); if(ch)ch.chips[key]=el.dataset.val;
+}
+
+// ══ MULTI CHIPS ═════════════════════════════════════════
+function toggleChip(el,key){
+  el.classList.toggle('on');
+  const ch=active(); if(!ch)return;
+  if(!ch.chips[key])ch.chips[key]=[];
+  const v=el.dataset.val;
+  if(el.classList.contains('on')){if(!ch.chips[key].includes(v))ch.chips[key].push(v);}
+  else{ch.chips[key]=ch.chips[key].filter(x=>x!==v);}
+}
+
+// ══ TAGS ════════════════════════════════════════════════
+function addTag(e,input,key){
+  if(e.key===' '&&input.value.trim()){
+    e.preventDefault();
+    const v=input.value.trim();
+    const box=input.closest('.tags-box');
+    injectTag(box,input,v,key);
+    input.value='';
+    const ch=active();
+    if(ch){if(!ch.tags[key])ch.tags[key]=[];ch.tags[key].push(v);}
+  }
+}
+function injectTag(box,ghost,val,key){
+  const t=document.createElement('span');
+  t.className='tag';
+  t.innerHTML=val+' <span class="rm">×</span>';
+  t.querySelector('.rm').onclick=()=>{
+    t.remove();
+    const ch=active();
+    if(ch&&ch.tags[key])ch.tags[key]=ch.tags[key].filter(v=>v!==val);
+  };
+  box.insertBefore(t,ghost);
+}
+
+// ══ GENDER ══════════════════════════════════════════════
+function pickGender(el){
+  document.querySelectorAll('.gchip').forEach(g=>g.classList.remove('on'));
+  document.getElementById('other-btn').classList.remove('on');
+  document.getElementById('f-gender_other').style.display='none';
+  el.classList.add('on');
+  const ch=active(); if(ch)ch.gender=el.dataset.val;
+}
+function toggleOther(){
+  document.querySelectorAll('.gchip').forEach(g=>g.classList.remove('on'));
+  const ob=document.getElementById('other-btn');
+  const oi=document.getElementById('f-gender_other');
+  ob.classList.add('on');
+  oi.style.display='block';
+  oi.focus();
+  const ch=active(); if(ch)ch.gender='other';
+}
+
+// ══ SKIN ════════════════════════════════════════════════
+function moveSkin(v){
+  v=parseFloat(v);
+  const pct=(100-v);
+  const thumb=document.getElementById('skin-thumb');
+  thumb.style.right=pct+'%';
+  const cols=['#fff6f0','#f5d5b8','#deb894','#c8956c','#8b5e3c','#5c3317','#1a0a00'];
+  const idx=Math.floor((v/100)*(cols.length-1));
+  const nxt=Math.min(idx+1,cols.length-1);
+  const f=(v/100)*(cols.length-1)-idx;
+  const h2r=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+  const lr=(a,b,t)=>Math.round(a+(b-a)*t);
+  const c1=h2r(cols[idx]),c2=h2r(cols[nxt]);
+  thumb.style.background='rgb('+lr(c1[0],c2[0],f)+','+lr(c1[1],c2[1],f)+','+lr(c1[2],c2[2],f)+')';
+  const ch=active(); if(ch)ch.skin=v;
+}
+
+// ══ AVATAR ══════════════════════════════════════════════
+function loadImg(e){
+  const file=e.target.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=document.getElementById('av-img');
+    img.src=ev.target.result; img.style.display='block';
+    const ch=active(); if(ch)ch.avatar=ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+// ══ EXPORT ══════════════════════════════════════════════
+function exportChar(){
+  collectForm();
+  const ch=active(); if(!ch)return;
+  const blob=new Blob([JSON.stringify(ch,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=(ch.fields.name||'character')+'.json';
+  a.click();
+}
+
+// ══ TOAST ═══════════════════════════════════════════════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ══ INIT ════════════════════════════════════════════════
+loadST(); renderTabs(); loadForm(); moveSkin(40);
+</script>
+</body>
+</html>
